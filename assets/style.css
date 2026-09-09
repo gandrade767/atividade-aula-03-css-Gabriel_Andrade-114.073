@@ -20,37 +20,99 @@ header {
 }
 
 header h1 {
-    color: white;
     margin: 0;
-    font-size: 36px;
+    font-size: 2rem;
 }
 
 header p {
     margin-bottom: 0;
-    line-height: 1.6;
 }
 
 nav {
     background-color: #14283f;
-    text-align: center;
-    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
 }
 
 nav a {
     color: white;
     margin: 20px;
     text-decoration: none;
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem;
 }
 
 nav a:hover {
+    background-color: #1e3a5f;
     text-decoration: underline;
 }
 
 main {
     max-width: 900px;
-    width: 100%;
-    margin: 30px auto;
+    width: 90%;
+    margin: 2rem auto;
     flex: 1;
+}
+
+.card {
+    background-color: white;
+
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+}
+
+.inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.inicio img {
+    width: 60%;
+    max-width: 250px;
+}
+
+
+.servico-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.servico {
+    background-color: #f1f5f9;
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+.servico h3 {
+    margin-top: 0;
+    color: #1e3a5f;
+}
+
+.botao-contato {
+    display: inline-block;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1rem;
+}
+
+.botao-contato:hoover {
+    background-color: #14283f;
 }
 
 section {
@@ -58,19 +120,6 @@ section {
     margin-bottom: 20px;
     padding: 30px;
     border-radius: 8px;
-}
-
-#inicio {
-    text-align: center;
-}
-
-.card {
-    background-color: white;
-    margin-bottom: 20px;
-    padding: 30px;
-    border: 1px solid #1e3a5f;
-    border-radius: 8px;
-
 }
 
 h2 {
@@ -97,5 +146,41 @@ footer {
     background-color: #1e3a5f;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 1rem;
+}
+
+@media (min-width: 768px) {
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    nav a {
+        width: auto;
+        display: inline-block;
+    }
+
+    .inicio {
+        flex-direction: row;
+    }
+
+    .inicio div {
+        width: 60%;
+    }
+
+    .inicio img {
+        width: 30%;
+    }
+
+    .servico-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .servico-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
